@@ -1,0 +1,6 @@
+config BR2_PACKAGE_HOST_HMINI_RISCV
+	bool "host hmini-riscv"
+	help
+	  HCppBox hmini-riscv host tool
+
+	  https://git.hyhsystem.cn/HEYAHONG/HCppBox

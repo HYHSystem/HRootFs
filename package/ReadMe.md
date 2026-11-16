@@ -18,6 +18,7 @@
 | [`hmini-mcs51`](hmini-mcs51) | mcs51指令集模拟（最小版） | 支持target与host,支持通过openblt加载程序 |
 | [`hmini-rv32ima`](hmini-rv32ima) | mini-rv32ima修改版 | 支持target与host |
 | [`hmini-rv32imav2`](hmini-rv32imav2) | mini-rv32ima第二版 | 支持target与host,支持通过openblt加载程序 |
+| [`hmini-riscv`](hmini-riscv) | 内置RISC-V模拟器 | 支持target与host |
 | [`dumpplcdll`](dumpplcdll) | 获取软件PLC动态链接库中的信息 | 支持target与host |
 | [`dotfontscan`](dotfontscan) | 点阵字体生成工具 | 支持target与host,依赖`freetype` |
 | [`imageresourcegenerate`](imageresourcegenerate) | 图像资源处理工具 | 支持target与host,依赖`opencv4` |
