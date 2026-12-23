@@ -1,11 +1,9 @@
 # 仅在 sparc_ss10 配置中启用（通过 BR2_PACKAGE_OVERRIDE_FILE 引用）。
 # HBox/HCppBox 使用 C/C++ 原子操作，sparc 没有原生 4 字节原子指令，
 # 需要显式链接 libatomic。
-HTOOLS_ATOMIC_PATCH = $(TOPDIR)/board/hrootfs/qemu/sparc_ss10/0001-hbox-link-libatomic.patch
-
 define HTOOLS_LINK_LIBATOMIC
 	grep -q 'target_link_libraries(HBox atomic)' $(@D)/hbox/CMakeLists.txt || \
-		patch -d $(@D) -p1 < $(HTOOLS_ATOMIC_PATCH)
+		printf '\n# sparc 等没有原生 4 字节原子指令的架构需要显式链接 libatomic。\ntarget_link_libraries(HBox atomic)\n' >> $(@D)/hbox/CMakeLists.txt
 endef
 
 HASHTOOL_POST_RSYNC_HOOKS += HTOOLS_LINK_LIBATOMIC
